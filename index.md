@@ -38,6 +38,7 @@ structures to generate 3D meshes and offset polygons.
 `raybevel` can be installed from Github:
 
 ``` r
+
 install.packages("remotes")
 remotes::install_github("tylermorganwall/raybevel")
 library(spData)
@@ -48,6 +49,7 @@ library(spData)
 First, let’s load the library and generate a polygon with holes.
 
 ``` r
+
 library(raybevel)
 # Define a simple polygon
 vertices = matrix(c(0, 0, 7, 0, 7, 7, 0, 7, 0, 0), ncol = 2, byrow = TRUE) - 3.5
@@ -66,6 +68,7 @@ polygon(hole_2, col = "white")
 ![](reference/figures/README-simple_poly-1.png)
 
 ``` r
+
 dev.off()
 #> null device 
 #>           1
@@ -76,6 +79,7 @@ directionality of the links, which either point up-roof or along
 constant distance contours.
 
 ``` r
+
 skeleton = skeletonize(vertices, holes = list(hole_1, hole_2))
 plot_skeleton(skeleton)
 ```
@@ -85,6 +89,7 @@ plot_skeleton(skeleton)
 Now, we can offset this polygon inwards:
 
 ``` r
+
 offset_polygon = generate_offset_polygon(skeleton, offset = 1.2)
 offset_polygon[[1]][[1]]
 #> $offset_1.200000_1
@@ -110,6 +115,7 @@ plot_offset_polygon(offset_polygon, skeleton = skeleton)
 We can also plot multiple offsets and use color palettes.
 
 ``` r
+
 library(patchwork)
 offset_polygon = generate_offset_polygon(skeleton, offset = seq(0, 2.5, by = 0.1)+0.05)
 plot_skeleton(skeleton, arrow_color = "black", polygon_color = "black") + 
@@ -123,6 +129,7 @@ base_height is less than the vertical offset (default of 0), the sides
 of the polygon will also be extruded.
 
 ``` r
+
 library(rayrender)
 library(rayvertex)
 
@@ -141,6 +148,7 @@ And here is a beveled roof (here, setting the base height to the level
 of the ground, which generates the sides of the polygon as well):
 
 ``` r
+
 roof_bevel = generate_beveled_polygon(skeleton, base = TRUE, base_height = -0.5,
                                       bevel_offsets = generate_bevel("circular", max_height = 0.5,
                                                                       bevel_end = 0.5),)
@@ -158,6 +166,7 @@ Multiple bevels are also supported (here, we use raw distance offsets,
 rather than percentage):
 
 ``` r
+
 roof_bevel_multi = generate_beveled_polygon(skeleton, 
                                             bevel_offsets = c(0.25, 0.5, 1, 1.5, 2),
                                             bevel_heights = c(0.25, 0.25, 0.5, 0.5, 0.75),
@@ -175,6 +184,7 @@ generate_ground(depth = -0.5, material = diffuse(color = "grey", checkercolor = 
 You can use this to generate smooth variations in roof height:
 
 ``` r
+
 roof_bevel_multi = generate_beveled_polygon(skeleton, base_height = -0.5,
                                             bevel_offsets = seq(0, 2.5, by = 0.02),
                                             bevel_heights = 1 - exp(-seq(0, 2.5, by = 0.02) * 10),
@@ -193,6 +203,7 @@ generate_ground(depth = -0.5, material = diffuse(color = "grey", checkercolor = 
 And you can specify more complex functions for bevel height as well:
 
 ``` r
+
 roof_bevel_multi_sin = generate_beveled_polygon(skeleton, 
                                                 bevel_offsets = seq(0,2.5,by=0.02),
                                                 bevel_heights = abs(sinpi(exp(seq(0,2.5,by=0.02))/2))/2,
@@ -212,6 +223,7 @@ You can also plot {sf} objects. Here, we generate a roof in the shape of
 California.
 
 ``` r
+
 library(rayvertex)
 library(sf) 
 
@@ -242,6 +254,7 @@ We can also generate a complex beveled polygon with
 We’ll first generate and plot our more complex bevel:
 
 ``` r
+
 bevel = generate_complex_bevel(c("bump", "exp"),
                                bevel_start = c(0,0.3),
                                bevel_end = c(0.1,0.6),
@@ -256,6 +269,7 @@ Now let’s create a vertically-oriented (by turning `swap_yz = FALSE` 3D
 polygon of California and render it as a glossy, double-sided model.
 
 ``` r
+
 ca_model = generate_beveled_polygon(cali_skeleton, vertical_offset = 0.2, sides = TRUE, double_sided = TRUE,
                                     bevel_offsets = bevel, swap_yz = FALSE, 
                                     material = rayvertex::material_list(diffuse = "purple"))

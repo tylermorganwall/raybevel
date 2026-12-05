@@ -170,7 +170,7 @@ if(run_docs_raybevel()) {
 #> Attaching package: ‘rayvertex’
 #> The following objects are masked from ‘package:rayrender’:
 #> 
-#>     r_obj, run_documentation
+#>     add_light, point_light, r_obj
 
 # Change to a smooth bevel
 if(run_docs_raybevel()) {

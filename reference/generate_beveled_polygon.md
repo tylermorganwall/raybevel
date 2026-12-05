@@ -183,9 +183,9 @@ if(run_docs_raybevel()) {
 #> Built Scene BVH            : 0.0 secs (Total: 0.0 secs)
 #> Loaded background          : 0.0 secs (Total: 0.0 secs)
 #> Allocating sampler         : 0.0 secs (Total: 0.1 secs)
-#> Finished rendering         : 13.6 secs (Total: 13.7 secs)
+#> Finished rendering         : 23.6 secs (Total: 23.6 secs)
 
-#> Post-processed image       : 0.8 secs (Total: 14.5 secs)
+#> Post-processed image       : 0.7 secs (Total: 24.3 secs)
 
 # Change the bevel to be circular
 if(run_docs_raybevel()) {
