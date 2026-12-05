@@ -13,6 +13,7 @@ status](https://github.com/tylermorganwall/raybevel/workflows/R-CMD-check/badge.
 badge](https://tylermorganwall.r-universe.dev/badges/:name)](https://tylermorganwall.r-universe.dev/)
 [![raybevel status
 badge](https://tylermorganwall.r-universe.dev/raybevel/badges/version)](https://tylermorganwall.r-universe.dev/raybevel)
+[![Test coverage](https://www.raybevel.com/coverage/coverage.svg)](https://www.raybevel.com/coverage/index.html)
 <!-- badges: end -->
 
 `raybevel` is an R package that can create and visualize straight

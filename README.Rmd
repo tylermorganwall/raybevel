@@ -27,6 +27,7 @@ options(cores=8)
 [![R build status](https://github.com/tylermorganwall/raybevel/workflows/R-CMD-check/badge.svg)](https://github.com/tylermorganwall/raybevel/actions)
 [![name status badge](https://tylermorganwall.r-universe.dev/badges/:name)](https://tylermorganwall.r-universe.dev/)
 [![raybevel status badge](https://tylermorganwall.r-universe.dev/raybevel/badges/version)](https://tylermorganwall.r-universe.dev/raybevel)
+[![Test coverage](https://www.raybevel.com/coverage/coverage.svg)](https://www.raybevel.com/coverage/index.html)
 <!-- badges: end -->
 
 `raybevel` is an R package that can create and visualize straight skeletons, generate offset polygons, and generate 3D roof models and 3D beveled polygons. The 3D beveled polygons can be given any arbitrary 1D bevel profile controlled by the user.
